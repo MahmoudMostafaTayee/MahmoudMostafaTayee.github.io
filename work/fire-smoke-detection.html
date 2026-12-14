@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fire and smoke detection — Mahmoud Mostafa Tayee</title>
+  <meta name="description" content="Use case: a D-Fire-trained detector on every frame, with separate sustain windows for fire and smoke, a release window, and a golden replay that pins the alert time.">
+  <link rel="canonical" href="https://mahmoudmostafatayee.github.io/work/fire-smoke-detection.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fire and smoke detection — Mahmoud Mostafa Tayee">
+  <meta property="og:description" content="A D-Fire-trained detector on every frame, separate sustain windows for fire and smoke, and a golden replay that pins the alert time.">
+  <meta property="og:url" content="https://mahmoudmostafatayee.github.io/work/fire-smoke-detection.html">
+  <meta property="og:image" content="https://mahmoudmostafatayee.github.io/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fire and smoke detection — Mahmoud Mostafa Tayee">
+  <meta name="twitter:description" content="A D-Fire-trained detector on every frame, separate sustain windows for fire and smoke, and a golden replay that pins the alert time.">
+  <meta name="twitter:image" content="https://mahmoudmostafatayee.github.io/assets/img/og.jpg">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="color-scheme" content="light dark">
+  <script>
+  (function () {
+    var stored = null;
+    try {
+      stored = localStorage.getItem("theme");
+      if (!localStorage.getItem("themeV3")) {
+        // one-time: drop a theme choice saved before the space-HUD retheme
+        // so the new dark default takes effect; later choices stay sticky
+        localStorage.removeItem("theme");
+        localStorage.setItem("themeV3", "1");
+        stored = null;
+      }
+    } catch (e) {}
+    document.documentElement.setAttribute("data-theme", stored || "dark");
+  })();
+  </script>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/Orbitron-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Rajdhani-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Rajdhani-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css?v=10">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="../index.html" aria-label="Mahmoud Mostafa Tayee — home">
+      <span class="brand-mark">MT</span>
+      <span class="brand-text">
+        <span class="brand-name">Mahmoud Tayee</span>
+        <span class="brand-role">CV / AI Systems</span>
+      </span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary">
+      <a class="nav-link" href="../index.html#work" aria-current="page">Work</a>
+      <a class="nav-link" href="../index.html#about">About</a>
+      <a class="nav-link" href="../index.html#experience">Experience</a>
+      <a class="nav-link" href="../index.html#publications">Publications</a>
+      <a class="nav-link" href="../index.html#contact">Contact</a>
+      <a class="nav-cta" href="../assets/Mahmoud_Mostafa_Tayee_CV.pdf" download>CV
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+      </a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a><span class="sep">/</span>
+        <a href="../index.html#work">Work</a><span class="sep">/</span>
+        <span class="current">Fire and smoke detection</span>
+      </nav>
+
+      <div class="case-eyebrow">
+        <span class="client">Safety platform</span><span class="dot"></span>
+        <span>Use case · full-frame detector + sustain latches</span>
+      </div>
+      <h1 class="case-title">Fire confirms fast. Smoke has to wait, because steam looks the same.</h1>
+      <p class="case-deck">
+        A second full-frame detector runs beside the person detector, trained on D-Fire. One sustain latch per class
+        per stream decides when a detection becomes an incident: fire confirms in two seconds, smoke in four, and an
+        incident resolves only after ten clear seconds. The windows are the false-positive control, and each one has a
+        measured reason in the code.
+      </p>
+
+      <div class="case-meta">
+        <div class="meta-item"><span class="meta-label">Detector</span><span class="meta-value">D-Fire-trained YOLOv8 · full frame</span></div>
+        <div class="meta-item"><span class="meta-label">Sustain</span><span class="meta-value">Fire 2.0 s · smoke 4.0 s · release 10.0 s</span></div>
+        <div class="meta-item"><span class="meta-label">Zones</span><span class="meta-value">Optional fire zones · hot reload</span></div>
+        <div class="meta-item"><span class="meta-label">Stack</span><span class="meta-value">DeepStream · TensorRT · Redis · golden replay</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container case-layout">
+    <aside class="case-toc" aria-label="On this page">
+      <div class="toc-label">On this page</div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#problem">The problem</a></li>
+        <li><a class="toc-link" href="#sustain">Sustain windows</a></li>
+        <li><a class="toc-link" href="#interval">Why every frame</a></li>
+        <li><a class="toc-link" href="#replay">The golden replay</a></li>
+        <li><a class="toc-link" href="#reflection">Reflection</a></li>
+      </ul>
+    </aside>
+
+    <div class="case-main">
+      <section class="case-section" id="problem">
+        <h2><span class="num">01</span>The problem</h2>
+        <p class="lead">
+          A fire alarm that cries wolf is ignored. A fire alarm that waits too long is useless. The window is the product.
+        </p>
+        <p>
+          Fire is visually unambiguous: bright, moving, self-similar. Smoke is not. Steam from a kettle, vapour from a
+          vent, exhaust from a forklift and dust in a sunbeam all look like smoke to a detector trained on smoke. A
+          single-frame detector cannot tell them apart; time can, because a real fire keeps being there.
+        </p>
+        <div class="callout">
+          <strong>Design target:</strong> temporal confirmation as the primary control — the class must be present
+          continuously for a class-specific window before an alert fires.
+        </div>
+      </section>
+
+      <section class="case-section" id="sustain">
+        <h2><span class="num">02</span>Sustain windows</h2>
+        <ul class="case-list">
+          <li>
+            <strong>Fire: 2.0 s.</strong> Fire is unambiguous, so it confirms fast. The cost of a late fire alert is
+            higher than the cost of a short wait.
+          </li>
+          <li>
+            <strong>Smoke: 4.0 s.</strong> Smoke shares its appearance with steam, vapour, exhaust and dust, so it
+            waits longer. A tuning pass that cut smoke to 2.0 s removed its margin above fire's and made false
+            positives — and the stuck "ongoing" incidents they cause — easier to trigger. It was restored to 4.0.
+          </li>
+          <li>
+            <strong>Release: 10.0 s.</strong> The condition must stay clear for this long before the incident
+            resolves. It was 30 s, reasoned; measured against a recorded clip whose real fire-absence window is
+            27.26 s, the countdown was reset by the next loop's fire just before it completed, so the incident could
+            never resolve. 10 s is a real margin under 27.26 s and shortens the lag in the "ongoing" counter.
+          </li>
+          <li>
+            <strong>Dropout grace: 1.0 s.</strong> Detectors flicker, smoke especially. At about 10 fps an 8 s window
+            would demand 80 consecutive hits; one second tolerates about ten dropped frames.
+          </li>
+          <li>
+            <strong>Confidence floor: 0.45.</strong> It must stay above the model's own pre-cluster threshold (0.4),
+            or it filters nothing and every marginal output counts. It must also stay positive, because DeepStream
+            marks shadow tracks at −0.1.
+          </li>
+        </ul>
+        <p>
+          Published results put temporal confirmation at 52% → 4% false alarms on negative clips. The windows are the
+          mechanism behind that number.
+        </p>
+      </section>
+
+      <section class="case-section" id="interval">
+        <h2><span class="num">03</span>Why every frame</h2>
+        <p>
+          The fire detector runs before the tracker, so on a batch where inference is skipped no fire metadata is
+          produced. The tracker keeps the object alive as a shadow track at confidence −0.1: excluded from the
+          published detections, but still drawn in the preview. A nonzero inference interval therefore draws fire
+          boxes continuously while starving the vision-language prompt — fire only reaches the published detections on
+          real inference frames, roughly one frame in five at an interval of four.
+        </p>
+        <p>
+          The cost of every-frame inference is about 80 extra small-model inferences per second at 8 streams and 10
+          analysis fps. That is affordable, and raising the interval is a deliberate trade against prompt fidelity,
+          not a free saving.
+        </p>
+      </section>
+
+      <section class="case-section" id="replay">
+        <h2><span class="num">04</span>The golden replay</h2>
+        <p>
+          A 61-second recorded fire clip is replayed through the pipeline in a test. The alert must fire at the same
+          point in the clip — about 20.3 s — every run. The replay is the regression guard for the whole chain:
+          detector, sustain latch, alert write and clip request.
+        </p>
+        <div class="flow" aria-label="Fire alert pipeline">
+          <div class="flow-node"><b>Detect</b><span>fire · smoke · every frame</span></div>
+          <div class="flow-arrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="flow-node"><b>Sustain</b><span>latch per class per stream</span></div>
+          <div class="flow-arrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="flow-node"><b>Zone</b><span>optional fire zones</span></div>
+          <div class="flow-arrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="flow-node"><b>Alert</b><span>started · resolved · clip</span></div>
+        </div>
+      </section>
+
+      <section class="case-section" id="reflection">
+        <h2><span class="num">05</span>Reflection</h2>
+        <p class="lead">Every number in this module has a paragraph that says where it came from.</p>
+        <p>
+          The release window is the clearest lesson: a reasoned 30 s looked safe and was wrong by 2.7 s against real
+          footage, and the failure was silent — the incident simply never closed. Measuring the clip's actual
+          fire-absence window turned a guess into a margin. The honest gap: the sustain values are reasoned, not
+          measured on site footage, and the module says so.
+        </p>
+        <div class="case-tags">
+          <span class="chip chip--accent">D-Fire YOLOv8</span><span class="chip">Sustain latches</span>
+          <span class="chip">Temporal confirmation</span><span class="chip">Golden replay</span>
+          <span class="chip">Zone hot reload</span>
+        </div>
+      </section>
+
+      <a class="next-project" href="empty-shelf-detection.html">
+        <div>
+          <div class="next-label">Next use case / 17</div>
+          <div class="next-title">Empty shelf detection.</div>
+        </div>
+        <span class="next-arrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span data-year>2026</span> Mahmoud Mostafa Tayee</span>
+    <span>Client work generalized · no customer footage or site identifiers.</span>
+    <div class="footer-links">
+      <a href="https://github.com/MahmoudMostafaTayee" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/MahmoudMostafaTayee" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js?v=26" defer></script>
+</body>
+</html>

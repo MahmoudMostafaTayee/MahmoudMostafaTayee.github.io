@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Person–vehicle proximity — Mahmoud Mostafa Tayee</title>
+  <meta name="description" content="Use case: a person too close to a moving vehicle inside a zone raises one alert per episode, measured in person heights with a learned per-camera scale map and an optional depth check.">
+  <link rel="canonical" href="https://mahmoudmostafatayee.github.io/work/person-vehicle-proximity.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Person–vehicle proximity — Mahmoud Mostafa Tayee">
+  <meta property="og:description" content="A person too close to a moving vehicle inside a zone raises one alert per episode — person heights, a learned scale map and a depth check.">
+  <meta property="og:url" content="https://mahmoudmostafatayee.github.io/work/person-vehicle-proximity.html">
+  <meta property="og:image" content="https://mahmoudmostafatayee.github.io/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Person–vehicle proximity — Mahmoud Mostafa Tayee">
+  <meta name="twitter:description" content="A person too close to a moving vehicle inside a zone raises one alert per episode — person heights, a learned scale map and a depth check.">
+  <meta name="twitter:image" content="https://mahmoudmostafatayee.github.io/assets/img/og.jpg">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="color-scheme" content="light dark">
+  <script>
+  (function () {
+    var stored = null;
+    try {
+      stored = localStorage.getItem("theme");
+      if (!localStorage.getItem("themeV3")) {
+        // one-time: drop a theme choice saved before the space-HUD retheme
+        // so the new dark default takes effect; later choices stay sticky
+        localStorage.removeItem("theme");
+        localStorage.setItem("themeV3", "1");
+        stored = null;
+      }
+    } catch (e) {}
+    document.documentElement.setAttribute("data-theme", stored || "dark");
+  })();
+  </script>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/Orbitron-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Rajdhani-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Rajdhani-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css?v=10">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="../index.html" aria-label="Mahmoud Mostafa Tayee — home">
+      <span class="brand-mark">MT</span>
+      <span class="brand-text">
+        <span class="brand-name">Mahmoud Tayee</span>
+        <span class="brand-role">CV / AI Systems</span>
+      </span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary">
+      <a class="nav-link" href="../index.html#work" aria-current="page">Work</a>
+      <a class="nav-link" href="../index.html#about">About</a>
+      <a class="nav-link" href="../index.html#experience">Experience</a>
+      <a class="nav-link" href="../index.html#publications">Publications</a>
+      <a class="nav-link" href="../index.html#contact">Contact</a>
+      <a class="nav-cta" href="../assets/Mahmoud_Mostafa_Tayee_CV.pdf" download>CV
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+      </a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a><span class="sep">/</span>
+        <a href="../index.html#work">Work</a><span class="sep">/</span>
+        <span class="current">Person–vehicle proximity</span>
+      </nav>
+
+      <div class="case-eyebrow">
+        <span class="client">Safety platform</span><span class="dot"></span>
+        <span>Use case · instance masks + person heights + depth</span>
+      </div>
+      <h1 class="case-title">Close to a moving vehicle is a measurement, not a guess.</h1>
+      <p class="case-deck">
+        A person too close to a moving vehicle inside a zone raises one safety alert per episode. The rule is
+        model-free: it reads the primary detector's persons and vehicles with their instance masks and measures the
+        gap in person heights, per camera. A learned scale map turns a foot row into a height, and an optional
+        monocular depth check confirms the pairs that geometry alone cannot separate.
+      </p>
+
+      <div class="case-meta">
+        <div class="meta-item"><span class="meta-label">Detector</span><span class="meta-value">YOLO26l-seg at 1280×736 · instance masks</span></div>
+        <div class="meta-item"><span class="meta-label">Unit</span><span class="meta-value">Person heights, per camera</span></div>
+        <div class="meta-item"><span class="meta-label">Confirmation</span><span class="meta-value">YOLO26m-depth through ONNX Runtime</span></div>
+        <div class="meta-item"><span class="meta-label">Stack</span><span class="meta-value">DeepStream · ONNX Runtime · Redis</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container case-layout">
+    <aside class="case-toc" aria-label="On this page">
+      <div class="toc-label">On this page</div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#problem">The problem</a></li>
+        <li><a class="toc-link" href="#rule">The rule</a></li>
+        <li><a class="toc-link" href="#scale">The scale map</a></li>
+        <li><a class="toc-link" href="#depth">The depth check</a></li>
+        <li><a class="toc-link" href="#reflection">Reflection</a></li>
+      </ul>
+    </aside>
+
+    <div class="case-main">
+      <section class="case-section" id="problem">
+        <h2><span class="num">01</span>The problem</h2>
+        <p class="lead">
+          "Too close" is a distance. A camera gives pixels. The gap between them is the whole project.
+        </p>
+        <p>
+          A yard camera looks down a slope. A person at the top of the frame is 20 px tall; the same person at the
+          bottom is 90 px. A fixed pixel threshold is therefore wrong everywhere except one row. And the dangerous
+          case is not a person near a parked truck — it is a person near a truck that is moving, because that is when
+          the gap can close.
+        </p>
+        <div class="callout">
+          <strong>Design target:</strong> one alert per episode, not one per frame; a measurement in a unit that means
+          the same thing at every row of the image; and a rule that says "close to a moving vehicle", not "in its path".
+        </div>
+      </section>
+
+      <section class="case-section" id="rule">
+        <h2><span class="num">02</span>The rule</h2>
+        <p>
+          On every frame the detector ran on, for each zone with proximity on, a person–vehicle pair is close when:
+        </p>
+        <ul class="case-list">
+          <li>
+            <strong>Both are in the zone.</strong> The person's foot and the vehicle's ground reference point — the
+            median of its mask's lowest outline — must both be inside the zone.
+          </li>
+          <li>
+            <strong>The person is not riding.</strong> Rider status is kept per person and per vehicle and set only by
+            positive evidence: geometry (box mostly inside, foot on the mask or on its bed) and moving along with it;
+            geometry while it was parked (a driver who then drives off); or feet hidden, right beside the box and
+            travelling with it (a cab the detector left out of the vehicle's box).
+          </li>
+          <li>
+            <strong>The vehicle is moving.</strong> A parked vehicle is not a hazard. Movement is decided from the
+            vehicle's own reference point over time, so a truck that stops is dropped from the rule.
+          </li>
+          <li>
+            <strong>The gap is small in person heights.</strong> The distance from the person's foot to the vehicle's
+            outline is divided by the person's height at that row. The threshold is a fraction of a person, not a
+            number of pixels.
+          </li>
+        </ul>
+        <p>
+          Episodes, not frames: a pair that stays close is one alert, with a start and an end. The alert carries the
+          measured gap, the zone, and the confirmation state.
+        </p>
+      </section>
+
+      <section class="case-section" id="scale">
+        <h2><span class="num">03</span>The scale map</h2>
+        <p>
+          How tall a standing person is at each foot row is learned per camera from clear, standing, untruncated
+          people — at least five different ones — and fitted as <code>h = a·v + b</code>, robust to people partly
+          hidden. Each person teaches it at most once a second, so someone who lingers counts like a passer-by, and it
+          remembers the latest 5000 samples: half an hour to two hours of a camera.
+        </p>
+        <p>
+          Until the map is ready the rule uses each person's own box height. The map is saved to Redis at most once a
+          minute and on stop, and restored at start; a camera with none saved starts from a seed map learned from long
+          recordings. When recent people stop matching it, the log says "has the camera moved?" and the map re-learns
+          on its own.
+        </p>
+      </section>
+
+      <section class="case-section" id="depth">
+        <h2><span class="num">04</span>The depth check</h2>
+        <p>
+          Image space cannot separate a person beside a truck from a person far behind it. A monocular depth model
+          (YOLO26m-depth, through ONNX Runtime in a worker thread) answers only the pairs that are waiting for it, at
+          most every few seconds per camera. A pair at the same depth is confirmed; a pair the depth puts apart is not,
+          and stays so while a fresher reading is measured.
+        </p>
+        <ul class="case-list">
+          <li>
+            <strong>Never blocks the pipeline.</strong> The check runs in a worker thread on frames where a close pair
+            waits for it. A pair the check has never answered goes without it after a timeout, exactly as if no model
+            were installed.
+          </li>
+          <li>
+            <strong>Honest about failure.</strong> After warm-up the model must be on CUDA. If ONNX Runtime fell back
+            to the CPU, the log says so and the depth check is off. A missing model file refuses startup.
+          </li>
+          <li>
+            <strong>Per-zone tuning.</strong> Each zone judges the reading against its own maximum depth gap; it is
+            left off on bird's-eye views, where the geometry already separates the pair.
+          </li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="reflection">
+        <h2><span class="num">05</span>Reflection</h2>
+        <p class="lead">The unit was the design decision. Everything else followed from measuring in person heights.</p>
+        <p>
+          The honest limits are written in the module: image space, not metres; gaps along the depth axis are
+          foreshortened; a truck body overhanging its wheels reads farther than it is; merged masks and people on
+          vehicles confuse the geometry; hidden feet are only as good as their recovery. The rule says "close to a
+          moving vehicle", not "in its path" — and saying that plainly is better than an alert that claims more than
+          it measured.
+        </p>
+        <div class="case-tags">
+          <span class="chip chip--accent">Instance segmentation</span><span class="chip">Person-height scale</span>
+          <span class="chip">Monocular depth</span><span class="chip">Episode alerts</span>
+          <span class="chip">Rider detection</span>
+        </div>
+      </section>
+
+      <a class="next-project" href="fire-smoke-detection.html">
+        <div>
+          <div class="next-label">Next use case / 16</div>
+          <div class="next-title">Fire and smoke detection.</div>
+        </div>
+        <span class="next-arrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span data-year>2026</span> Mahmoud Mostafa Tayee</span>
+    <span>Client work generalized · no customer footage or site identifiers.</span>
+    <div class="footer-links">
+      <a href="https://github.com/MahmoudMostafaTayee" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/MahmoudMostafaTayee" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js?v=26" defer></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empty shelf detection — Mahmoud Mostafa Tayee</title>
+  <meta name="description" content="Use case: a low-confidence void detector on the full frame, a per-camera heat map that filters one-frame noise, and shelf_empty / shelf_restocked alerts with clips.">
+  <link rel="canonical" href="https://mahmoudmostafatayee.github.io/work/empty-shelf-detection.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Empty shelf detection — Mahmoud Mostafa Tayee">
+  <meta property="og:description" content="A low-confidence void detector, a per-camera heat map that filters one-frame noise, and shelf_empty / shelf_restocked alerts.">
+  <meta property="og:url" content="https://mahmoudmostafatayee.github.io/work/empty-shelf-detection.html">
+  <meta property="og:image" content="https://mahmoudmostafatayee.github.io/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Empty shelf detection — Mahmoud Mostafa Tayee">
+  <meta name="twitter:description" content="A low-confidence void detector, a per-camera heat map that filters one-frame noise, and shelf_empty / shelf_restocked alerts.">
+  <meta name="twitter:image" content="https://mahmoudmostafatayee.github.io/assets/img/og.jpg">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="color-scheme" content="light dark">
+  <script>
+  (function () {
+    var stored = null;
+    try {
+      stored = localStorage.getItem("theme");
+      if (!localStorage.getItem("themeV3")) {
+        // one-time: drop a theme choice saved before the space-HUD retheme
+        // so the new dark default takes effect; later choices stay sticky
+        localStorage.removeItem("theme");
+        localStorage.setItem("themeV3", "1");
+        stored = null;
+      }
+    } catch (e) {}
+    document.documentElement.setAttribute("data-theme", stored || "dark");
+  })();
+  </script>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/Orbitron-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Rajdhani-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Rajdhani-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css?v=10">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="../index.html" aria-label="Mahmoud Mostafa Tayee — home">
+      <span class="brand-mark">MT</span>
+      <span class="brand-text">
+        <span class="brand-name">Mahmoud Tayee</span>
+        <span class="brand-role">CV / AI Systems</span>
+      </span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary">
+      <a class="nav-link" href="../index.html#work" aria-current="page">Work</a>
+      <a class="nav-link" href="../index.html#about">About</a>
+      <a class="nav-link" href="../index.html#experience">Experience</a>
+      <a class="nav-link" href="../index.html#publications">Publications</a>
+      <a class="nav-link" href="../index.html#contact">Contact</a>
+      <a class="nav-cta" href="../assets/Mahmoud_Mostafa_Tayee_CV.pdf" download>CV
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+      </a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a><span class="sep">/</span>
+        <a href="../index.html#work">Work</a><span class="sep">/</span>
+        <span class="current">Empty shelf detection</span>
+      </nav>
+
+      <div class="case-eyebrow">
+        <span class="client">Retail operations</span><span class="dot"></span>
+        <span>Use case · void detector + heat map + restock alerts</span>
+      </div>
+      <h1 class="case-title">One frame of a gap is noise. A gap that stays is a task.</h1>
+      <p class="case-deck">
+        A void detector runs on the full frame and finds empty shelf space. It is deliberately low-confidence — one
+        frame of its boxes is noise. A per-camera heat map accumulates the boxes over time, joins fragments along the
+        shelf, and turns a stable region into an alert. When the region clears, a restock alert closes it.
+      </p>
+
+      <div class="case-meta">
+        <div class="meta-item"><span class="meta-label">Detector</span><span class="meta-value">Void detector at 1280 · low floor 0.02</span></div>
+        <div class="meta-item"><span class="meta-label">Filter</span><span class="meta-value">Per-camera heat map · decay · morphological close</span></div>
+        <div class="meta-item"><span class="meta-label">Alerts</span><span class="meta-value">shelf_empty after 2 s · shelf_restocked after 3 s clear</span></div>
+        <div class="meta-item"><span class="meta-label">Stack</span><span class="meta-value">DeepStream · YOLO11x persons · DVC-versioned model</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container case-layout">
+    <aside class="case-toc" aria-label="On this page">
+      <div class="toc-label">On this page</div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#problem">The problem</a></li>
+        <li><a class="toc-link" href="#heat">The heat map</a></li>
+        <li><a class="toc-link" href="#alerts">Alerts and identity</a></li>
+        <li><a class="toc-link" href="#results">Numbers</a></li>
+        <li><a class="toc-link" href="#reflection">Reflection</a></li>
+      </ul>
+    </aside>
+
+    <div class="case-main">
+      <section class="case-section" id="problem">
+        <h2><span class="num">01</span>The problem</h2>
+        <p class="lead">
+          An empty shelf is not an event. It is a state that becomes true slowly and is fixed by a person.
+        </p>
+        <p>
+          Shelf voids are hard for a detector: angled views, reflections, dark gaps between bottles, and a model that
+          is confident only about 0.08 on the demo clip. Raising the confidence floor to make the boxes clean removes
+          the real voids with the noise. The answer is not a better single frame — it is to stop judging single frames.
+        </p>
+        <div class="callout">
+          <strong>Design target:</strong> a low floor on purpose, and time as the filter. A place that is empty for
+          two seconds is a task; a box that appears for one frame is not.
+        </div>
+      </section>
+
+      <section class="case-section" id="heat">
+        <h2><span class="num">02</span>The heat map</h2>
+        <p>
+          Per camera, at most 30 times a second, ahead of the publish gate:
+        </p>
+        <ul class="case-list">
+          <li>
+            <strong>Paint.</strong> Every <code>empty</code> box of at least the minimum area is painted into a mask,
+            inside the camera's region of interest if one is set.
+          </li>
+          <li>
+            <strong>Decay.</strong> <code>heat = decay · heat + (1 − decay) · mask</code>. Pixels above the show
+            threshold are stable. One noisy frame fades; a real void accumulates.
+          </li>
+          <li>
+            <strong>Close.</strong> A morphological close with a rectangle kernel joins fragments of one void along
+            the shelf, so a gap split by a bottle is one region, not three.
+          </li>
+          <li>
+            <strong>Match.</strong> Each connected stable region is a void. The alerter matches voids across updates
+            by IoU, so the same place keeps the same alert id.
+          </li>
+        </ul>
+        <p>
+          The detector runs after the tracker, on the full frame, and its boxes are never tracked: the tracker deletes
+          objects under its own floor of 0.19, and the void detector is useful down to 0.02.
+        </p>
+      </section>
+
+      <section class="case-section" id="alerts">
+        <h2><span class="num">03</span>Alerts and identity</h2>
+        <ul class="case-list">
+          <li>
+            <strong>shelf_empty</strong> — a void seen for 2 s. Severity <em>warning</em>, category
+            <em>operations</em>. The alert carries the box, the mean heat as a score, and the frame it was raised on;
+            the clip is centred on that frame.
+          </li>
+          <li>
+            <strong>shelf_restocked</strong> — the void has been gone for 3 s. Severity <em>info</em>, same alert id,
+            with the empty duration. A place that becomes empty again gets a new alert id.
+          </li>
+          <li>
+            <strong>Matching threshold.</strong> The shelf preset uses IoU 0.2 instead of the default 0.3. At 0.3 the
+            left void re-alerted every loop or two, because its stable region switched between the void alone and the
+            void joined with the heat next to it — the two boxes overlapped right at the threshold, so the alerter
+            sometimes took the larger box for a new place. At 0.2 the same box keeps its alert.
+          </li>
+        </ul>
+      </section>
+
+      <section class="case-section" id="results">
+        <h2><span class="num">04</span>Numbers</h2>
+        <div class="metric-grid">
+          <div class="metric-card"><div class="metric-value">24–34 fps</div><span class="metric-label">end to end on the demo clip (mean 27.8)</span></div>
+          <div class="metric-card"><div class="metric-value">11.5 ms</div><span class="metric-label">void detector per call, average</span></div>
+          <div class="metric-card"><div class="metric-value">2 / 2</div><span class="metric-label">real voids raised over 9 loops with the preset</span></div>
+          <div class="metric-card"><div class="metric-value">0</div><span class="metric-label">false restocks over those 9 loops</span></div>
+        </div>
+        <p>
+          The two real voids land within a few pixels of the standalone pipeline's boxes after the mux rescale. The
+          narrow gap and the dark gaps between bottles are dropped by the minimum area — the preset trades a missed
+          small void for no noise.
+        </p>
+      </section>
+
+      <section class="case-section" id="reflection">
+        <h2><span class="num">05</span>Reflection</h2>
+        <p class="lead">The model was weak, so the system had to be strong.</p>
+        <p>
+          A detector that is right 8% of the time per frame is useless alone and useful in a heat map. The lesson is
+          that the confidence floor is a system parameter, not a model parameter: lowering it and filtering in time
+          found voids that a higher floor erased. The honest gap: the model has no licence for commercial use, and
+          the module says so next to the model file.
+        </p>
+        <div class="case-tags">
+          <span class="chip chip--accent">Heat-map filtering</span><span class="chip">Void detector</span>
+          <span class="chip">IoU matching</span><span class="chip">Restock alerts</span>
+          <span class="chip">DVC model versioning</span>
+        </div>
+      </section>
+
+      <a class="next-project" href="concealment-detection.html">
+        <div>
+          <div class="next-label">Next case study / 18</div>
+          <div class="next-title">Concealment detection.</div>
+        </div>
+        <span class="next-arrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span data-year>2026</span> Mahmoud Mostafa Tayee</span>
+    <span>Client work generalized · no customer footage or site identifiers.</span>
+    <div class="footer-links">
+      <a href="https://github.com/MahmoudMostafaTayee" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/MahmoudMostafaTayee" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js?v=26" defer></script>
+</body>
+</html>

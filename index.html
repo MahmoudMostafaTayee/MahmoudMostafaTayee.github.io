@@ -326,7 +326,7 @@
         <div class="section-kicker"><span>03</span> / Work</div>
         <div>
           <h2 class="section-title">Projects</h2>
-          <p class="section-copy">Fourteen projects: three case studies, eleven use cases — each with the computer-vision problem it solves.</p>
+          <p class="section-copy">Twenty projects: five case studies, fifteen use cases — each with the computer-vision problem it solves.</p>
         </div>
       </div>
 
@@ -853,6 +853,235 @@
               <div class="chips"><span class="chip">Agent</span><span class="chip">Reporting</span></div>
               
               <a class="text-link" href="work/safety-agent.html">Use case <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card work-card--case reveal">
+          <div class="work-visual">
+            <div class="viz-top"><span><i class="dot"></i> GATE COUNTING</span><span>IN / OUT</span></div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A vehicle box crossing a gate line, with entering and leaving totals.">
+<rect width="320" height="180" fill="#070b10"/>
+<path d="M0 152H320" stroke="rgba(255,255,255,.08)"/>
+<path d="M160 26V156" stroke="var(--blue)" stroke-width="2" stroke-dasharray="7 6"/>
+<text class="uc-txt" x="170" y="40">GATE</text>
+<rect class="uc-travel" x="38" y="78" width="44" height="26" rx="5" fill="rgba(255,180,92,.14)" stroke="var(--amber)"/>
+<text class="uc-txt uc-txt--green" x="196" y="76">IN 128</text>
+<text class="uc-txt uc-txt--amber" x="196" y="100">OUT 96</text>
+<g class="uc-fade uc-fade--2">
+  <rect x="196" y="116" width="106" height="28" rx="4" fill="rgba(90,217,166,.1)" stroke="var(--green)"/>
+  <text class="uc-txt uc-txt--green" x="204" y="134">COUNTED +1</text>
+</g>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="work-top"><span class="index">14 / Use case</span><span class="work-client">Operations</span></div>
+            <h3 class="work-title"><a href="work/entrance-exit-counting.html">Entrance and exit counting</a></h3>
+            <div class="uc-line uc-line--problem"><b>Problem</b><p>A gate is both entrance and exit, and a box that jitters or stops near the line is easy to count wrong.</p></div>
+            <div class="uc-line uc-line--built"><b>Built</b><p>One normalised line per camera, a bottom-centre crossing test, near-first recovery and a 20 s debounce.</p></div>
+            <div class="work-foot">
+              <div class="chips"><span class="chip">Line crossing</span><span class="chip">Debounce</span></div>
+              
+              <a class="text-link" href="work/entrance-exit-counting.html">Use case <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card work-card--case reveal">
+          <div class="work-visual">
+            <div class="viz-top"><span><i class="dot"></i> PROXIMITY</span><span>PERSON HEIGHTS</span></div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A person close to a moving vehicle, with the gap measured in person heights and an alert.">
+<rect width="320" height="180" fill="#070b10"/>
+<path d="M0 152H320" stroke="rgba(255,255,255,.08)"/>
+<rect x="150" y="70" width="120" height="58" rx="8" fill="rgba(109,155,255,.08)" stroke="rgba(255,255,255,.3)"/>
+<circle cx="186" cy="132" r="10" fill="none" stroke="rgba(255,255,255,.3)"/>
+<circle cx="236" cy="132" r="10" fill="none" stroke="rgba(255,255,255,.3)"/>
+<g stroke="rgba(255,255,255,.55)" stroke-width="2.4" stroke-linecap="round" fill="none">
+  <circle cx="86" cy="96" r="8" fill="#0a1119"/>
+  <path d="M86 104v26M86 112l-10 10M86 112l10 8M86 130l-8 16M86 130l8 16"/>
+</g>
+<path class="uc-pulse" d="M96 118H150" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text class="uc-txt uc-txt--amber" x="100" y="110">0.9 ph</text>
+<g class="uc-fade">
+  <rect x="26" y="26" width="164" height="30" rx="4" fill="rgba(255,111,111,.12)" stroke="#ff6f6f"/>
+  <text class="uc-txt uc-txt--red" x="35" y="45">PROXIMITY · MOVING</text>
+</g>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="work-top"><span class="index">15 / Use case</span><span class="work-client">Safety</span></div>
+            <h3 class="work-title"><a href="work/person-vehicle-proximity.html">Person–vehicle proximity</a></h3>
+            <div class="uc-line uc-line--problem"><b>Problem</b><p>"Too close" is a distance, and a camera gives pixels that mean different things at every row.</p></div>
+            <div class="uc-line uc-line--built"><b>Built</b><p>Instance masks, a learned person-height scale map per camera, and a depth check for hard pairs.</p></div>
+            <div class="work-foot">
+              <div class="chips"><span class="chip">Instance masks</span><span class="chip">Monocular depth</span></div>
+              
+              <a class="text-link" href="work/person-vehicle-proximity.html">Use case <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card work-card--case reveal">
+          <div class="work-visual">
+            <div class="viz-top"><span><i class="dot"></i> FIRE + SMOKE</span><span>SUSTAIN LATCH</span></div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A flame and smoke cloud with a sustain bar and a fire alert.">
+<rect width="320" height="180" fill="#070b10"/>
+<path d="M0 152H320" stroke="rgba(255,255,255,.08)"/>
+<path class="uc-pulse" d="M80 140c-18-8-14-34 4-46 2 12 10 14 12 4 12 12 24 26 14 42-6 10-20 10-30 0Z" fill="rgba(255,111,111,.14)" stroke="#ff6f6f"/>
+<g class="uc-fade uc-fade--2" opacity=".7">
+  <circle cx="128" cy="66" r="12" fill="rgba(255,255,255,.05)"/>
+  <circle cx="140" cy="48" r="16" fill="rgba(255,255,255,.04)"/>
+  <circle cx="126" cy="36" r="10" fill="rgba(255,255,255,.03)"/>
+</g>
+<text class="uc-txt" x="188" y="48">SUSTAIN 2.0 s</text>
+<rect x="188" y="58" width="110" height="8" rx="4" fill="rgba(255,255,255,.12)"/>
+<rect class="uc-rise" x="188" y="58" width="74" height="8" rx="4" fill="var(--amber)"/>
+<g class="uc-fade uc-fade--3">
+  <rect x="188" y="86" width="110" height="30" rx="4" fill="rgba(255,111,111,.12)" stroke="#ff6f6f"/>
+  <text class="uc-txt uc-txt--red" x="197" y="105">FIRE · ALERT</text>
+</g>
+<rect x="188" y="126" width="110" height="30" rx="4" fill="#0c141e" stroke="rgba(255,255,255,.18)"/>
+<text class="uc-txt" x="197" y="145">SMOKE 4.0 s</text>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="work-top"><span class="index">16 / Use case</span><span class="work-client">Safety</span></div>
+            <h3 class="work-title"><a href="work/fire-smoke-detection.html">Fire and smoke detection</a></h3>
+            <div class="uc-line uc-line--problem"><b>Problem</b><p>Smoke looks like steam, vapour, exhaust and dust. A single frame cannot tell them apart.</p></div>
+            <div class="uc-line uc-line--built"><b>Built</b><p>A full-frame D-Fire detector with separate sustain windows per class and a measured release window.</p></div>
+            <div class="work-foot">
+              <div class="chips"><span class="chip">Temporal confirmation</span><span class="chip">Golden replay</span></div>
+              
+              <a class="text-link" href="work/fire-smoke-detection.html">Use case <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card work-card--case reveal">
+          <div class="work-visual">
+            <div class="viz-top"><span><i class="dot"></i> SHELF VOID</span><span>HEAT MAP</span></div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A supermarket shelf with one empty gap highlighted and a shelf-empty alert.">
+<rect width="320" height="180" fill="#070b10"/>
+<path d="M40 58H280M40 102H280M40 146H280" stroke="rgba(255,255,255,.18)"/>
+<g fill="rgba(109,155,255,.18)" stroke="rgba(255,255,255,.25)">
+  <rect x="54" y="30" width="16" height="26" rx="3"/>
+  <rect x="76" y="26" width="16" height="30" rx="3"/>
+  <rect x="98" y="32" width="16" height="24" rx="3"/>
+  <rect x="160" y="30" width="16" height="26" rx="3"/>
+  <rect x="182" y="26" width="16" height="30" rx="3"/>
+</g>
+<rect class="uc-fade" x="120" y="24" width="32" height="32" rx="3" fill="rgba(255,180,92,.12)" stroke="var(--amber)" stroke-dasharray="4 4"/>
+<g fill="rgba(109,155,255,.14)" stroke="rgba(255,255,255,.2)">
+  <rect x="54" y="76" width="16" height="24" rx="3"/>
+  <rect x="76" y="74" width="16" height="26" rx="3"/>
+  <rect x="204" y="78" width="16" height="22" rx="3"/>
+</g>
+<g class="uc-fade uc-fade--2">
+  <rect x="184" y="112" width="112" height="30" rx="4" fill="rgba(255,180,92,.12)" stroke="#ffb45c"/>
+  <text class="uc-txt uc-txt--amber" x="193" y="131">SHELF EMPTY</text>
+</g>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="work-top"><span class="index">17 / Use case</span><span class="work-client">Retail</span></div>
+            <h3 class="work-title"><a href="work/empty-shelf-detection.html">Empty shelf detection</a></h3>
+            <div class="uc-line uc-line--problem"><b>Problem</b><p>A weak detector on angled shelves is right a few percent of the time and noisy the rest.</p></div>
+            <div class="uc-line uc-line--built"><b>Built</b><p>A low-floor void detector filtered by a per-camera heat map, with empty and restocked alerts.</p></div>
+            <div class="work-foot">
+              <div class="chips"><span class="chip">Heat map</span><span class="chip">Restock alerts</span></div>
+              
+              <a class="text-link" href="work/empty-shelf-detection.html">Use case <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card work-card--case reveal">
+          <div class="work-visual">
+            <div class="viz-top"><span><i class="dot"></i> CONCEALMENT</span><span>POSE FSM</span></div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A pose skeleton with a hand near the torso, and the state sequence from dwell to candidate.">
+<rect width="320" height="180" fill="#070b10"/>
+<path d="M0 152H320" stroke="rgba(255,255,255,.08)"/>
+<g stroke="rgba(255,255,255,.55)" stroke-width="2.4" stroke-linecap="round" fill="none">
+  <circle cx="88" cy="48" r="9" fill="#0a1119"/>
+  <path d="M88 58v42M88 70l-20 18M88 70l22 4M88 100l-14 34M88 100l14 34"/>
+</g>
+<path class="uc-pulse" d="M66 82Q88 90 108 78Q112 92 100 102" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="4 4"/>
+<g class="uc-fade">
+  <rect x="166" y="34" width="130" height="26" rx="4" fill="#0c141e" stroke="rgba(255,255,255,.18)"/>
+  <text class="uc-txt" x="175" y="51">DWELL → REACH</text>
+</g>
+<g class="uc-fade uc-fade--2">
+  <rect x="166" y="70" width="130" height="26" rx="4" fill="#0c141e" stroke="rgba(255,255,255,.18)"/>
+  <text class="uc-txt" x="175" y="87">AT BODY · HOLD</text>
+</g>
+<g class="uc-fade uc-fade--3">
+  <rect x="166" y="106" width="130" height="30" rx="4" fill="rgba(255,180,92,.12)" stroke="#ffb45c"/>
+  <text class="uc-txt uc-txt--amber" x="175" y="125">CANDIDATE · REVIEW</text>
+</g>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="work-top"><span class="index">18 / Case study</span><span class="work-client">Retail loss prevention</span></div>
+            <h3 class="work-title"><a href="work/concealment-detection.html">Concealment detection</a></h3>
+            <p class="work-copy">
+              A reach is not a theft. A pose-first state machine requires a dwell, a reach, an at-body pose and a
+              hold, and emits a candidate only when the sequence completes — then asks a human to look, never to
+              convict. The thresholds come from 552 camera-hours of calibration data, and an AUROC of 0.50 on the
+              first wrist-to-hip idea is what forced the elbow-flexion design.
+            </p>
+            <div class="work-metrics">
+              <div class="work-metric"><b>552 cam-h</b><span>calibration data</span></div>
+              <div class="work-metric"><b>431</b><span>tests green</span></div>
+              <div class="work-metric"><b>0.50 → 0.64</b><span>frame AUROC with elbow flexion</span></div>
+            </div>
+            <div class="work-foot">
+              <div class="chips"><span class="chip">Pose FSM</span><span class="chip">Human review</span></div>
+              
+              <a class="text-link" href="work/concealment-detection.html">Case study <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card work-card--case reveal">
+          <div class="work-visual">
+            <div class="viz-top"><span><i class="dot"></i> BARBER SHOP</span><span>3 CAMERAS</span></div>
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A door line, a seated customer and chips for wait time, haircut duration and per-barber count.">
+<rect width="320" height="180" fill="#070b10"/>
+<path d="M0 152H320" stroke="rgba(255,255,255,.08)"/>
+<path d="M44 36V152" stroke="var(--blue)" stroke-width="2" stroke-dasharray="7 6"/>
+<text class="uc-txt" x="12" y="34">DOOR</text>
+<g stroke="rgba(255,255,255,.5)" stroke-width="2.2" stroke-linecap="round" fill="none">
+  <circle cx="238" cy="70" r="8" fill="#0a1119"/>
+  <path d="M238 78v32M238 88l-16 11M238 88l16 11M238 110l-10 26M238 110l10 26"/>
+</g>
+<rect x="210" y="142" width="56" height="7" rx="3" fill="rgba(255,255,255,.22)"/>
+<g class="uc-fade">
+  <rect x="68" y="28" width="136" height="26" rx="4" fill="rgba(90,217,166,.1)" stroke="var(--green)"/>
+  <text class="uc-txt uc-txt--green" x="77" y="45">WAIT 6:20 · CUT 14:05</text>
+</g>
+<g class="uc-fade uc-fade--2">
+  <rect x="68" y="62" width="136" height="26" rx="4" fill="#0c141e" stroke="rgba(255,255,255,.18)"/>
+  <text class="uc-txt" x="77" y="79">BARBER B · 7 CUTS</text>
+</g>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="work-top"><span class="index">19 / Case study</span><span class="work-client">Retail operations</span></div>
+            <h3 class="work-title"><a href="work/barber-shop-operations.html">Barber shop operations</a></h3>
+            <p class="work-copy">
+              Three overlapping cameras follow each customer anonymously from entry to exit. One shop engine pairs
+              the two views of the same chair, measures waiting time and haircut duration, credits each haircut to a
+              barber from the roster, and writes the daily report. Staff are recognised by uniform, not by face.
+            </p>
+            <div class="work-metrics">
+              <div class="work-metric"><b>3</b><span>overlapping cameras</span></div>
+              <div class="work-metric"><b>1 visit</b><span>across views</span></div>
+              <div class="work-metric"><b>:8003</b><span>FastAPI + SQLite service</span></div>
+            </div>
+            <div class="work-foot">
+              <div class="chips"><span class="chip">Multi-camera visits</span><span class="chip">Roster</span></div>
+              
+              <a class="text-link" href="work/barber-shop-operations.html">Case study <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
